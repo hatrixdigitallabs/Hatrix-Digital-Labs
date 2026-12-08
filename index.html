@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hatrix Digital Labs — Engineering the Next Digital Frontier</title>
+  <meta name="description" content="Hatrix Digital Labs designs and builds modern web platforms, mobile apps, AI solutions and cloud infrastructure for ambitious teams." />
+  <meta name="theme-color" content="#07070c" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="Hatrix Digital Labs home">
+        <img src="assets/logo.svg" alt="" width="34" height="34" />
+        <span>Hatrix<em>Digital Labs</em></span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn btn--small btn--ghost nav__cta-mobile">Start a project</a>
+      </nav>
+      <a href="#contact" class="btn btn--small btn--primary nav__cta">Start a project <span aria-hidden="true">→</span></a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="orb orb--1"></div>
+        <div class="orb orb--2"></div>
+        <div class="orb orb--3"></div>
+        <div class="grid-lines"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="pill reveal">
+          <span class="pill__dot"></span>
+          Now booking projects for 2027
+        </div>
+
+        <h1 class="hero__title reveal">
+          We engineer the<br />
+          <span class="gradient-text">next digital frontier</span>
+        </h1>
+
+        <p class="hero__lead reveal">
+          Hatrix Digital Labs is a product studio building high-performance web platforms,
+          mobile apps, AI-powered tools and cloud infrastructure — from first sketch to global scale.
+        </p>
+
+        <div class="hero__actions reveal">
+          <a href="#contact" class="btn btn--primary magnetic">Start your project <span aria-hidden="true">→</span></a>
+          <a href="#work" class="btn btn--ghost magnetic">Explore our work</a>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="terminal">
+            <div class="terminal__bar">
+              <i></i><i></i><i></i>
+              <span>hatrix ~ deploy</span>
+            </div>
+            <pre class="terminal__body"><code id="typed"></code><span class="caret"></span></pre>
+          </div>
+          <div class="float-card float-card--a">
+            <span class="float-card__label">Lighthouse</span>
+            <span class="float-card__value">100<small>/100</small></span>
+          </div>
+          <div class="float-card float-card--b">
+            <span class="float-card__label">Uptime</span>
+            <span class="float-card__value">99.99<small>%</small></span>
+            <svg viewBox="0 0 120 32" class="spark"><path d="M0 24 L15 20 L30 22 L45 12 L60 16 L75 8 L90 10 L105 4 L120 6" /></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-label="Technologies we work with">
+        <div class="marquee__track">
+          <span>React</span><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>Flutter</span><span>Python</span><span>Kubernetes</span><span>AWS</span><span>Azure</span><span>Docker</span><span>PostgreSQL</span><span>OpenAI · Claude</span><span>Figma</span><span>Terraform</span>
+          <span aria-hidden="true">React</span><span aria-hidden="true">Next.js</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Flutter</span><span aria-hidden="true">Python</span><span aria-hidden="true">Kubernetes</span><span aria-hidden="true">AWS</span><span aria-hidden="true">Azure</span><span aria-hidden="true">Docker</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">OpenAI · Claude</span><span aria-hidden="true">Figma</span><span aria-hidden="true">Terraform</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES (BENTO) ============ -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">// What we do</span>
+          <h2>Full-stack capability.<br /><span class="muted">One focused team.</span></h2>
+        </div>
+
+        <div class="bento">
+          <article class="card card--lg reveal tilt">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4" /></svg>
+            </div>
+            <h3>Web Platforms</h3>
+            <p>Blazing-fast marketing sites, SaaS products and enterprise portals built on modern frameworks with obsessive attention to performance and accessibility.</p>
+            <div class="card__mock" aria-hidden="true">
+              <div class="mock-bar"></div>
+              <div class="mock-row"><span></span><span></span><span></span></div>
+              <div class="mock-chart">
+                <i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:80%"></i><i style="--h:60%"></i><i style="--h:95%"></i><i style="--h:75%"></i>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal tilt">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></svg>
+            </div>
+            <h3>Mobile Apps</h3>
+            <p>Native-feel iOS and Android apps with Flutter and React Native — one codebase, zero compromise.</p>
+          </article>
+
+          <article class="card card--accent reveal tilt">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z" /><path d="M19 17l.8 1.8L21.6 20l-1.8.8L19 22.6l-.8-1.8-1.8-.8 1.8-1.2z" /></svg>
+            </div>
+            <h3>AI &amp; Automation</h3>
+            <p>LLM-powered assistants, intelligent workflows and data pipelines that put AI to real work in your business.</p>
+          </article>
+
+          <article class="card reveal tilt">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9z" /></svg>
+            </div>
+            <h3>Cloud &amp; DevOps</h3>
+            <p>Kubernetes, CI/CD and infrastructure-as-code that scale reliably and keep costs in check.</p>
+          </article>
+
+          <article class="card card--wide reveal tilt">
+            <div class="card__icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18M3 12h18" /></svg>
+            </div>
+            <div>
+              <h3>UI/UX &amp; Product Design</h3>
+              <p>Research-led design systems, prototypes and interfaces that people genuinely love to use.</p>
+            </div>
+            <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats">
+      <div class="container stats__grid">
+        <div class="stat reveal"><span class="stat__num" data-count="50" data-suffix="+">0</span><span class="stat__label">Products shipped</span></div>
+        <div class="stat reveal"><span class="stat__num" data-count="12" data-suffix="">0</span><span class="stat__label">Industries served</span></div>
+        <div class="stat reveal"><span class="stat__num" data-count="98" data-suffix="%">0</span><span class="stat__label">Client retention</span></div>
+        <div class="stat reveal"><span class="stat__num" data-count="24" data-suffix="/7">0</span><span class="stat__label">Monitoring &amp; support</span></div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section__head section__head--row reveal">
+          <div>
+            <span class="eyebrow">// Selected work</span>
+            <h2>Built to perform.<br /><span class="muted">Designed to impress.</span></h2>
+          </div>
+          <a href="#contact" class="link-arrow">Discuss your idea <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="work">
+          <a class="project reveal" href="#contact">
+            <div class="project__media project__media--1" aria-hidden="true">
+              <div class="pm-ui">
+                <div class="pm-ui__side"></div>
+                <div class="pm-ui__main"><i></i><i></i><i></i><b></b></div>
+              </div>
+            </div>
+            <div class="project__meta">
+              <span class="tag">FinTech · SaaS</span>
+              <h3>Real-time analytics dashboard</h3>
+              <p>Streaming data platform with sub-second insights for finance teams.</p>
+            </div>
+          </a>
+
+          <a class="project reveal" href="#contact">
+            <div class="project__media project__media--2" aria-hidden="true">
+              <div class="pm-phone"><i></i><i></i><i></i></div>
+              <div class="pm-phone pm-phone--back"><i></i><i></i><i></i></div>
+            </div>
+            <div class="project__meta">
+              <span class="tag">Mobile · Commerce</span>
+              <h3>Omni-channel shopping app</h3>
+              <p>Cross-platform app with personalised recommendations and one-tap checkout.</p>
+            </div>
+          </a>
+
+          <a class="project reveal" href="#contact">
+            <div class="project__media project__media--3" aria-hidden="true">
+              <div class="pm-chat">
+                <span class="me">Summarise this week's tickets</span>
+                <span class="ai">132 tickets · 3 trends found · 2 urgent</span>
+                <span class="me">Draft replies for the urgent ones</span>
+              </div>
+            </div>
+            <div class="project__meta">
+              <span class="tag">AI · Operations</span>
+              <h3>AI support co-pilot</h3>
+              <p>LLM assistant that triages, summarises and drafts — cutting response time in half.</p>
+            </div>
+          </a>
+
+          <a class="project reveal" href="#contact">
+            <div class="project__media project__media--4" aria-hidden="true">
+              <div class="pm-nodes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="project__meta">
+              <span class="tag">Cloud · Platform</span>
+              <h3>Zero-downtime cloud migration</h3>
+              <p>Legacy monolith to Kubernetes microservices with automated GitOps delivery.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">// How we work</span>
+          <h2>From idea to impact<br /><span class="muted">in four clear steps.</span></h2>
+        </div>
+
+        <ol class="process">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Discover</h3>
+            <p>Workshops, research and technical audits to define goals, users and success metrics.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Design</h3>
+            <p>Wireframes, interactive prototypes and a design system validated with real users.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Build</h3>
+            <p>Agile sprints, clean architecture, automated testing and weekly demos you can click.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <h3>Launch &amp; Scale</h3>
+            <p>Smooth go-live, observability, and continuous improvement as your product grows.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="reveal">
+          <span class="eyebrow">// Why Hatrix</span>
+          <h2>A lab mindset.<br /><span class="muted">A studio's craft.</span></h2>
+          <p class="about__lead">
+            We experiment fast, measure everything and ship what works. Senior engineers and designers
+            work directly with you — no hand-offs, no black boxes, just transparent collaboration
+            and software built to last.
+          </p>
+        </div>
+        <ul class="features">
+          <li class="feature reveal">
+            <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></svg>
+            <div><h4>Speed without shortcuts</h4><p>Rapid delivery backed by tests, reviews and CI.</p></div>
+          </li>
+          <li class="feature reveal">
+            <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /></svg>
+            <div><h4>Security by default</h4><p>Best-practice auth, encryption and compliance baked in.</p></div>
+          </li>
+          <li class="feature reveal">
+            <svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" /></svg>
+            <div><h4>Built to scale</h4><p>Architecture that grows from MVP to millions of users.</p></div>
+          </li>
+          <li class="feature reveal">
+            <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z" /></svg>
+            <div><h4>Radical transparency</h4><p>Shared boards, weekly demos and honest timelines.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CTA / CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta__glow" aria-hidden="true"></div>
+          <div class="cta__copy">
+            <span class="eyebrow">// Let's build</span>
+            <h2>Have an idea?<br /><span class="gradient-text">Let's make it real.</span></h2>
+            <p>Tell us about your project and we'll get back to you within one business day.</p>
+            <ul class="cta__points">
+              <li>Free 30-minute discovery call</li>
+              <li>Clear estimate within a week</li>
+              <li>NDA available on request</li>
+            </ul>
+          </div>
+          <form class="form" id="contactForm" novalidate>
+            <div class="field">
+              <input id="name" name="name" type="text" placeholder=" " required autocomplete="name" />
+              <label for="name">Your name</label>
+            </div>
+            <div class="field">
+              <input id="email" name="email" type="email" placeholder=" " required autocomplete="email" />
+              <label for="email">Work email</label>
+            </div>
+            <div class="chips" role="group" aria-label="What do you need?">
+              <label><input type="checkbox" name="need" value="Web" /><span>Web</span></label>
+              <label><input type="checkbox" name="need" value="Mobile" /><span>Mobile</span></label>
+              <label><input type="checkbox" name="need" value="AI" /><span>AI</span></label>
+              <label><input type="checkbox" name="need" value="Cloud" /><span>Cloud</span></label>
+              <label><input type="checkbox" name="need" value="Design" /><span>Design</span></label>
+            </div>
+            <div class="field">
+              <textarea id="message" name="message" rows="4" placeholder=" " required></textarea>
+              <label for="message">Tell us about your project</label>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">Send message <span aria-hidden="true">→</span></button>
+            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#top" class="brand">
+          <img src="assets/logo.svg" alt="" width="30" height="30" />
+          <span>Hatrix<em>Digital Labs</em></span>
+        </a>
+        <p>Engineering the next digital frontier.</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h5>Studio</h5>
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <a href="#" aria-label="LinkedIn (link coming soon)">LinkedIn</a>
+          <a href="#" aria-label="GitHub (link coming soon)">GitHub</a>
+          <a href="#" aria-label="X (link coming soon)">X / Twitter</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Hatrix Digital Labs. All rights reserved.</span>
+      <a href="#top" class="link-arrow">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="footer__wordmark" aria-hidden="true">HATRIX</div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
