@@ -125,6 +125,7 @@
     car:    { url: "app.rentcardesk.lk", a: ["New booking", "Honda Vezel · 3 days"], b: ["Vehicle returned", "CAB-4521 · no damage"] },
     pos:    { url: "app.easypos.lk", a: ["Payment received", "LKR 3,390 · Card"], b: ["Low stock alert", "Fresh Lime · 6 left"] },
     travel: { url: "explore-srilanka.lk", a: ["Trip saved", "Ella → Nuwara Eliya"], b: ["Hotel confirmed", "Nuwara Eliya · 2 nights"] },
+    next:   { url: "NextPOS · Silva Super Mart", a: ["Sale saved offline", "LKR 3,557 · Counter 1"], b: ["Synced to cloud", "3 queued sales uploaded"] },
   };
   const DURATION = 5200;
   let current = 0, startedAt = performance.now(), paused = false, elapsed = 0;
@@ -212,42 +213,6 @@
     startLoop();
   } else {
     progress.parentElement.hidden = true;
-  }
-
-  /* ---------- NextPOS product tour (tabs + gentle auto-advance while in view) ---------- */
-  const npTour = $("#npTour");
-  if (npTour) {
-    const npTabs = $$("[data-shot]", $(".np-tour__tabs", npTour));
-    const npShots = $$("img[data-shot]", npTour);
-    let npIndex = 0, npTimer = 0, npVisible = false, npHold = false;
-    const npShow = (i) => {
-      npIndex = (i + npTabs.length) % npTabs.length;
-      const key = npTabs[npIndex].dataset.shot;
-      npTabs.forEach((t, j) => { t.setAttribute("aria-selected", String(j === npIndex)); t.tabIndex = j === npIndex ? 0 : -1; });
-      npShots.forEach((img) => img.classList.toggle("is-active", img.dataset.shot === key));
-    };
-    const npSchedule = () => {
-      clearInterval(npTimer);
-      if (reduceMotion || !npVisible || npHold) return;
-      npTimer = setInterval(() => npShow(npIndex + 1), 4500);
-    };
-    npTabs.forEach((t, i) => {
-      t.addEventListener("click", () => { npShow(i); npHold = true; npSchedule(); });
-      t.addEventListener("keydown", (e) => {
-        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-        if (!d) return;
-        e.preventDefault(); npShow(npIndex + d); npTabs[npIndex].focus(); npHold = true; npSchedule();
-      });
-    });
-    npShow(0);
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([en]) => {
-        npVisible = en.isIntersecting;
-        npTour.classList.toggle("is-paused", !npVisible);
-        if (npVisible) npShots.forEach((img) => { img.loading = "eager"; });
-        npSchedule();
-      }, { threshold: 0.35 }).observe(npTour);
-    }
   }
 
   /* ---------- "Request a demo" pre-selects product ---------- */
