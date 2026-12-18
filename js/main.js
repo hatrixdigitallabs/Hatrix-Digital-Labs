@@ -214,6 +214,42 @@
     progress.parentElement.hidden = true;
   }
 
+  /* ---------- NextPOS product tour (tabs + gentle auto-advance while in view) ---------- */
+  const npTour = $("#npTour");
+  if (npTour) {
+    const npTabs = $$("[data-shot]", $(".np-tour__tabs", npTour));
+    const npShots = $$("img[data-shot]", npTour);
+    let npIndex = 0, npTimer = 0, npVisible = false, npHold = false;
+    const npShow = (i) => {
+      npIndex = (i + npTabs.length) % npTabs.length;
+      const key = npTabs[npIndex].dataset.shot;
+      npTabs.forEach((t, j) => { t.setAttribute("aria-selected", String(j === npIndex)); t.tabIndex = j === npIndex ? 0 : -1; });
+      npShots.forEach((img) => img.classList.toggle("is-active", img.dataset.shot === key));
+    };
+    const npSchedule = () => {
+      clearInterval(npTimer);
+      if (reduceMotion || !npVisible || npHold) return;
+      npTimer = setInterval(() => npShow(npIndex + 1), 4500);
+    };
+    npTabs.forEach((t, i) => {
+      t.addEventListener("click", () => { npShow(i); npHold = true; npSchedule(); });
+      t.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault(); npShow(npIndex + d); npTabs[npIndex].focus(); npHold = true; npSchedule();
+      });
+    });
+    npShow(0);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([en]) => {
+        npVisible = en.isIntersecting;
+        npTour.classList.toggle("is-paused", !npVisible);
+        if (npVisible) npShots.forEach((img) => { img.loading = "eager"; });
+        npSchedule();
+      }, { threshold: 0.35 }).observe(npTour);
+    }
+  }
+
   /* ---------- "Request a demo" pre-selects product ---------- */
   $$("[data-product]").forEach((a) => {
     a.addEventListener("click", () => {
