@@ -266,6 +266,9 @@
   document.querySelectorAll("[data-product]").forEach((a) => {
     a.addEventListener("click", () => { form.elements.product.value = a.dataset.product; });
   });
+  // Links from the product sites: /?product=NextPOS#demo
+  const wanted = new URLSearchParams(location.search).get("product");
+  if ([...form.elements.product.options].some((o) => o.value === wanted)) form.elements.product.value = wanted;
 
   /* ---------- Demo form (sent to worker/index.js) ---------- */
   const status = $("#formStatus");
