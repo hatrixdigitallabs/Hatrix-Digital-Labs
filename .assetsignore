@@ -1,0 +1,7 @@
+# Publish only the site itself; everything else stays private.
+/*
+!/index.html
+!/assets
+!/css
+!/js
+!/software

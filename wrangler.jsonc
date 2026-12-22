@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "hatrix-digital-labs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Static site: only the files allowed by .assetsignore are uploaded.
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    { "pattern": "hatrixdigitallabs.com", "custom_domain": true },
+    { "pattern": "www.hatrixdigitallabs.com", "custom_domain": true }
+  ]
+}
