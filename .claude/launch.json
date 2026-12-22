@@ -24,51 +24,6 @@
         "ENQUIRY_TO:test@example.com"
       ],
       "port": 8787
-    },
-    {
-      "name": "tmp-admin",
-      "runtimeExecutable": "node",
-      "runtimeArgs": [
-        "C:/Users/User/Documents/Claude/Hasantha/NextPOS/apps/admin/node_modules/wrangler/bin/wrangler.js",
-        "pages",
-        "dev",
-        "C:/Users/User/Documents/Claude/Hasantha/NextPOS/apps/admin/dist",
-        "--cwd",
-        "C:/Users/User/Documents/Claude/Hasantha/NextPOS/apps/admin",
-        "--port",
-        "8788",
-        "--persist-to",
-        "C:/Users/User/AppData/Local/Temp/claude/s/605908204445/scratchpad/state",
-        "--binding",
-        "LICENSE_SIGNING_KEY=MC4CAQAwBQYDK2VwBCIEIBb9eHJRxI6oPd8oPAnpmZNLRmlBGxzW8hVNiq7ccePf",
-        "--binding",
-        "DEV_ADMIN_EMAIL=test@hatrix.test"
-      ],
-      "port": 8788
-    },
-    {
-      "name": "tmp-clinic",
-      "runtimeExecutable": "python",
-      "runtimeArgs": [
-        "-m",
-        "http.server",
-        "8791",
-        "--directory",
-        "C:/Users/User/Documents/Claude/Hasantha/Clinic-Desk"
-      ],
-      "port": 8791
-    },
-    {
-      "name": "tmp-rent",
-      "runtimeExecutable": "python",
-      "runtimeArgs": [
-        "-m",
-        "http.server",
-        "8792",
-        "--directory",
-        "C:/Users/User/Documents/Claude/Hasantha/Rent-Car-Desk"
-      ],
-      "port": 8792
     }
   ]
 }
