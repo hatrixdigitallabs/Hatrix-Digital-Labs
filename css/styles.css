@@ -21,6 +21,8 @@
   --pos:    #6a5cff;  --pos-soft:    #eae8ff;
   --travel: #16a34a;  --travel-soft: #def3e5;
   --next:   #2563eb;  --next-soft:   #e0eaff;
+  --tech:   #0284c7;  --tech-soft:   #dff2fc;
+  --uni:    #db2777;  --uni-soft:    #fde6f1;
   --accent: var(--clinic);
 
   --radius: 24px;
@@ -222,6 +224,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .rotator__word[data-key="pos"] { --c: var(--pos); }
 .rotator__word[data-key="travel"] { --c: var(--travel); }
 .rotator__word[data-key="next"] { --c: var(--next); }
+.rotator__word[data-key="tech"] { --c: var(--tech); }
+.rotator__word[data-key="uni"] { --c: var(--uni); }
 .rotator__word.is-active { opacity: 1; transform: none; }
 .rotator__word.is-leaving { opacity: 0; transform: translateY(-55%) rotateX(70deg); transform-origin: 50% 0; }
 
@@ -455,7 +459,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 /* ---------- Products: sticky stack ---------- */
 .stack { position: relative; }
 .stack-card {
-  position: sticky; top: calc(100px + var(--i) * 24px);
+  position: sticky; top: calc(100px + var(--i) * 16px);
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px;
   min-height: 540px; padding: 28px; margin-bottom: 56px;
   border-radius: 36px; background: linear-gradient(160deg, #fff 30%, var(--c-soft));
@@ -879,6 +883,45 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .nx-line { grid-template-columns: minmax(0, 1fr) auto 64px; gap: 8px; padding: 8px 10px; }
   .nx-line:nth-child(n+3) { display: none; }
   .nx-keys span:last-child { display: none; }
+}
+
+/* ---------- TechTools and UNITools (hero screens + product cards) ---------- */
+.tt-net { padding: 18px; border-radius: 16px; background: #0d1226; color: #fff; }
+.tt-net__in { display: flex; align-items: baseline; font: 500 24px var(--mono); letter-spacing: -0.02em; }
+.tt-net__in b { color: #4cc3ff; font-weight: 600; }
+.tt-bits { display: grid; grid-template-columns: repeat(32, 1fr); gap: 3px; margin: 18px 0 10px; }
+.tt-bits i { height: 26px; border-radius: 3px; background: rgba(255,255,255,.16); }
+.tt-bits i.on { background: #4cc3ff; }
+.tt-net__key { display: flex; justify-content: space-between; font-size: 12px; color: #b6bdd4; }
+.tt-out { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.tt-out div { padding: 11px 14px; border-radius: 14px; background: var(--bg); min-width: 0; }
+.tt-out small { display: block; font-size: 11.5px; color: var(--ink-3); }
+.tt-out b { font: 600 14px var(--mono); }
+.un-gpa { background: linear-gradient(120deg, var(--uni), color-mix(in oklab, var(--uni), #7c3aed 45%)); box-shadow: 0 14px 28px -14px var(--uni); }
+.un-gpa strong { font-size: 28px; }
+.un-gpa__bar { width: 42%; height: 8px; border-radius: 8px; background: rgba(255,255,255,.25); overflow: hidden; }
+.un-gpa__bar i { display: block; width: 91.5%; height: 100%; border-radius: inherit; background: #fff; }
+
+.v-code { width: min(100%, 390px); border-radius: 20px; overflow: hidden; background: #0d1226; color: #e4e8f6; box-shadow: var(--shadow-lg); }
+.v-code__bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.1); font: 500 12px var(--mono); color: #b6bdd4; }
+.v-code__bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.22); }
+.v-code__bar span { margin-left: auto; }
+.v-code pre { margin: 0; padding: 16px 20px; font: 500 14px/1.65 var(--mono); }
+.v-code__out { background: rgba(255,255,255,.05); }
+.v-code u { text-decoration: none; color: #6fd0ff; }
+.v-code s { text-decoration: none; color: #ffc46b; }
+.v-code q { quotes: none; color: #7ee2b8; }
+
+.v-tools { width: min(100%, 350px); padding: 22px; border-radius: 22px; background: #fff; box-shadow: var(--shadow-lg); }
+.v-tools > b { font-size: 18px; letter-spacing: -0.02em; }
+.v-tools small { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+.v-tools__file { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 13px; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+.v-tools__file i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--c-soft); color: var(--c); font: 700 11px var(--mono); }
+.v-tools__btn { margin-top: 14px; padding: 13px; border-radius: 13px; background: var(--c); color: #fff; text-align: center; font-size: 14px; font-weight: 700; }
+@media (max-width: 480px) {
+  .tt-bits { gap: 2px; }
+  .tt-out b { font-size: 12.5px; }
+  .v-code pre { font-size: 12.5px; }
 }
 
 /* ---------- Hero responsive ---------- */

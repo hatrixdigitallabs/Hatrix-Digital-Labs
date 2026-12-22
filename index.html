@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hatrix Digital Labs — Software that runs your business</title>
-  <meta name="description" content="Hatrix Digital Labs builds ready-to-use business software — Clinic Desk, Rent Car Desk, Easy POS, Explore Sri Lanka and NextPOS — plus custom software for growing companies." />
+  <meta name="description" content="Hatrix Digital Labs builds ready-to-use business software — Clinic Desk, Rent Car Desk, Easy POS, Explore Sri Lanka and NextPOS — free online tools for developers and students, plus custom software for growing companies." />
   <meta name="theme-color" content="#f6f5f1" />
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,7 +12,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=Instrument+Serif:ital@0;1&display=swap" /></noscript>
   <link rel="preload" as="image" href="assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -48,6 +48,8 @@
           <i class="mesh__tint" data-tint="pos" style="--c: var(--pos)"></i>
           <i class="mesh__tint" data-tint="travel" style="--c: var(--travel)"></i>
           <i class="mesh__tint" data-tint="next" style="--c: var(--next)"></i>
+          <i class="mesh__tint" data-tint="tech" style="--c: var(--tech)"></i>
+          <i class="mesh__tint" data-tint="uni" style="--c: var(--uni)"></i>
           <i class="mesh__blob mesh__blob--a"></i>
           <i class="mesh__blob mesh__blob--b"></i>
         </div>
@@ -59,7 +61,7 @@
         <div class="hero__copy">
           <a href="#products" class="badge reveal">
             <span class="badge__new">New</span>
-            <span class="badge__text">5 products, one platform</span>
+            <span class="badge__text">7 products, one studio</span>
             <span class="badge__arrow" aria-hidden="true">→</span>
           </a>
 
@@ -71,6 +73,8 @@
               <span class="rotator__word" data-key="pos">café.</span>
               <span class="rotator__word" data-key="travel">tours.</span>
               <span class="rotator__word" data-key="next">shop.</span>
+              <span class="rotator__word" data-key="tech">stack.</span>
+              <span class="rotator__word" data-key="uni">studies.</span>
             </span>
           </h1>
 
@@ -89,7 +93,7 @@
 
           <div class="hero__proof reveal">
             <div class="avatars" aria-hidden="true">
-              <i style="--c: var(--clinic)">C</i><i style="--c: var(--car)">R</i><i style="--c: var(--pos)">E</i><i style="--c: var(--travel)">X</i><i style="--c: var(--next)">N</i>
+              <i style="--c: var(--clinic)">C</i><i style="--c: var(--car)">R</i><i style="--c: var(--pos)">E</i><i style="--c: var(--travel)">X</i><i style="--c: var(--next)">N</i><i style="--c: var(--tech)">T</i><i style="--c: var(--uni)">U</i>
             </div>
             <p><b>Cloud &amp; offline ready</b><br />Local support · Setup in days</p>
           </div>
@@ -104,6 +108,8 @@
             <button role="tab" aria-selected="false" data-tab="pos" style="--c: var(--pos)"><i></i>Easy POS</button>
             <button role="tab" aria-selected="false" data-tab="travel" style="--c: var(--travel)"><i></i>Explore SL</button>
             <button role="tab" aria-selected="false" data-tab="next" style="--c: var(--next)"><i></i>NextPOS</button>
+            <button role="tab" aria-selected="false" data-tab="tech" style="--c: var(--tech)"><i></i>TechTools</button>
+            <button role="tab" aria-selected="false" data-tab="uni" style="--c: var(--uni)"><i></i>UNITools</button>
           </div>
 
           <div class="stage" id="stage">
@@ -205,6 +211,42 @@
                   <div class="nx-keys"><span><kbd>F2</kbd>Pay</span><span><kbd>F4</kbd>Hold</span></div>
                 </div>
               </div>
+
+              <!-- TechTools -->
+              <div class="screen" data-screen="tech" role="tabpanel" aria-label="TechTools preview">
+                <div class="scr-head">
+                  <div><small>Networking tools</small><strong>Subnet calculator</strong></div>
+                  <span class="chip" style="--c: var(--tech)"><i></i>Runs in your browser</span>
+                </div>
+                <div class="tt-net">
+                  <div class="tt-net__in"><span>10.42.16.0</span><b>/20</b></div>
+                  <div class="tt-bits" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="tt-net__key"><span>20 network bits</span><span>12 host bits</span></div>
+                </div>
+                <div class="tt-out">
+                  <div><small>Network</small><b>10.42.16.0/20</b></div>
+                  <div><small>Broadcast</small><b>10.42.31.255</b></div>
+                  <div><small>Mask</small><b>255.255.240.0</b></div>
+                  <div><small>Usable hosts</small><b>4,094</b></div>
+                </div>
+              </div>
+
+              <!-- UNITools -->
+              <div class="screen" data-screen="uni" role="tabpanel" aria-label="UNITools preview">
+                <div class="scr-head">
+                  <div><small>Academic calculators</small><strong>GPA calculator</strong></div>
+                  <span class="chip" style="--c: var(--uni)"><i></i>No account needed</span>
+                </div>
+                <div class="nx-cart">
+                  <div class="nx-line"><span><b>Databases</b><small>3 credits</small></span><em>A</em><b>4.00</b></div>
+                  <div class="nx-line"><span><b>Statistics</b><small>3 credits</small></span><em>B+</em><b>3.30</b></div>
+                  <div class="nx-line"><span><b>Economics</b><small>2 credits</small></span><em>A-</em><b>3.70</b></div>
+                </div>
+                <div class="nx-pay un-gpa">
+                  <div><small>Semester GPA · 8 credits</small><strong>3.66</strong></div>
+                  <div class="un-gpa__bar" aria-hidden="true"><i></i></div>
+                </div>
+              </div>
             </div>
 
             <!-- floating toasts -->
@@ -233,7 +275,7 @@
     <!-- ================= STATS ================= -->
     <section class="stats-band" aria-label="Hatrix at a glance">
       <div class="wrap stats">
-        <div class="stat reveal"><strong><span data-count="5">5</span></strong><p>Ready-made products<br />for real industries</p></div>
+        <div class="stat reveal"><strong><span data-count="7">7</span></strong><p>Ready-made products<br />for real industries</p></div>
         <div class="stat reveal"><strong><span data-count="3">3</span></strong><p>Languages — English,<br />සිංහල &amp; தமிழ்</p></div>
         <div class="stat reveal"><strong><span data-count="24">24</span><small>/7</small></strong><p>Cloud backup with<br />offline mode</p></div>
         <div class="stat reveal"><strong><span data-count="100">100</span><small>%</small></strong><p>Designed &amp; built<br />in Sri Lanka</p></div>
@@ -245,8 +287,8 @@
       <div class="wrap">
         <div class="head head--center reveal">
           <span class="kicker"><i></i>Our products</span>
-          <h2 class="split">One studio. <em>Five</em> products that just work.</h2>
-          <p>Each product is focused on one industry, so every screen is built around how your team actually works.</p>
+          <h2 class="split">One studio. <em>Seven</em> products that just work.</h2>
+          <p>Each product is focused on one audience, so every screen is built around how people actually work.</p>
         </div>
 
         <div class="stack" id="stack">
@@ -408,6 +450,69 @@
               </div>
               <div class="v-float v-float--5"><span class="dot"></span>Offline · sales queued</div>
               <div class="v-float v-float--6"><span class="dot"></span>Synced just now</div>
+            </div>
+          </article>
+
+          <!-- TechTools -->
+          <article class="stack-card" style="--c: var(--tech); --c-soft: var(--tech-soft); --i: 5">
+            <div class="stack-card__copy">
+              <div class="stack-card__meta"><span class="num">06</span><span class="tag">Developers · Free</span></div>
+              <div class="stack-card__title">
+                <div class="p-logo"><svg viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M13 17h6"/></svg></div>
+                <h3>TechTools</h3>
+              </div>
+              <p>107 free online tools for developers, DevOps, network and cloud engineers — open the site and start, no account needed.</p>
+              <ul class="feats">
+                <li>JSON, YAML, JWT &amp; regex tools</li>
+                <li>Kubernetes, Docker, Terraform &amp; cron helpers</li>
+                <li>Subnet, DNS &amp; SSL certificate checks</li>
+              </ul>
+              <a href="https://techtools.hatrixdigitallabs.com/" class="p-link" target="_blank" rel="noopener">Open TechTools <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="stack-card__visual" aria-hidden="true">
+              <div class="v-code">
+                <div class="v-code__bar"><i></i><i></i><i></i><span>YAML → JSON</span></div>
+                <pre><u>service</u>: checkout
+<u>replicas</u>: <s>3</s>
+<u>healthy</u>: <s>true</s></pre>
+                <pre class="v-code__out">{
+  <u>"service"</u>: <q>"checkout"</q>,
+  <u>"replicas"</u>: <s>3</s>,
+  <u>"healthy"</u>: <s>true</s>
+}</pre>
+              </div>
+              <div class="v-float v-float--3"><span class="dot"></span>Valid YAML</div>
+              <div class="v-float v-float--4"><span class="dot"></span>107 free tools</div>
+            </div>
+          </article>
+
+          <!-- UNITools -->
+          <article class="stack-card" style="--c: var(--uni); --c-soft: var(--uni-soft); --i: 6">
+            <div class="stack-card__copy">
+              <div class="stack-card__meta"><span class="num">07</span><span class="tag">Students · Free</span></div>
+              <div class="stack-card__title">
+                <div class="p-logo"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c3 3 9 3 12 0v-4.5M22 9v6"/></svg></div>
+                <h3>UNITools</h3>
+              </div>
+              <p>58 free tools for grades, assignments, research and careers. They run in the browser, so there is nothing to install.</p>
+              <ul class="feats">
+                <li>GPA &amp; CGPA with Sri Lankan grading scales</li>
+                <li>Merge, split &amp; compress PDFs on your device</li>
+                <li>APA, IEEE &amp; MLA citations, plus a CV builder</li>
+              </ul>
+              <a href="https://unitools.hatrixdigitallabs.com/" class="p-link" target="_blank" rel="noopener">Open UNITools <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="stack-card__visual" aria-hidden="true">
+              <div class="v-tools">
+                <b>Merge PDF</b>
+                <small>Files stay on your device</small>
+                <div class="v-tools__file"><i>PDF</i><span>Cover page<small>1 page</small></span></div>
+                <div class="v-tools__file"><i>PDF</i><span>Assignment 2<small>12 pages</small></span></div>
+                <div class="v-tools__file"><i>PDF</i><span>References<small>2 pages</small></span></div>
+                <div class="v-tools__btn">Merge 3 files · 15 pages</div>
+              </div>
+              <div class="v-float v-float--3"><span class="dot"></span>58 free tools</div>
+              <div class="v-float v-float--4"><span class="dot"></span>APA citation copied</div>
             </div>
           </article>
         </div>
@@ -605,6 +710,8 @@
         <a href="#products">Easy POS</a>
         <a href="#products">Explore Sri Lanka</a>
         <a href="#products">NextPOS</a>
+        <a href="https://techtools.hatrixdigitallabs.com/" target="_blank" rel="noopener">TechTools</a>
+        <a href="https://unitools.hatrixdigitallabs.com/" target="_blank" rel="noopener">UNITools</a>
       </div>
       <div>
         <h4>Company</h4>
@@ -627,6 +734,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=5" defer></script>
+  <script src="js/main.js?v=6" defer></script>
 </body>
 </html>

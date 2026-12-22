@@ -126,6 +126,8 @@
     pos:    { url: "app.easypos.lk", a: ["Payment received", "LKR 3,390 · Card"], b: ["Low stock alert", "Fresh Lime · 6 left"] },
     travel: { url: "explore-srilanka.lk", a: ["Trip saved", "Ella → Nuwara Eliya"], b: ["Hotel confirmed", "Nuwara Eliya · 2 nights"] },
     next:   { url: "NextPOS · Silva Super Mart", a: ["Sale saved offline", "LKR 3,557 · Counter 1"], b: ["Synced to cloud", "3 queued sales uploaded"] },
+    tech:   { url: "techtools.hatrixdigitallabs.com", a: ["Subnet calculated", "4,094 usable hosts"], b: ["Processed locally", "Nothing uploaded"] },
+    uni:    { url: "unitools.hatrixdigitallabs.com", a: ["GPA updated", "3.66 · 8 credits"], b: ["PDFs merged", "Files stay on your device"] },
   };
   const DURATION = 5200;
   let current = 0, startedAt = performance.now(), paused = false, elapsed = 0;
@@ -134,6 +136,9 @@
     const t = tabs[current];
     indicator.style.left = t.offsetLeft + "px";
     indicator.style.width = t.offsetWidth + "px";
+    // Keep the active tab in view when the tab bar is too narrow to show them all.
+    const bar = t.parentElement;
+    bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
   }
 
   function setToast(el, [title, sub]) {
