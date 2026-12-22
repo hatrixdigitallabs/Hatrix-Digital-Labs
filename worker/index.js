@@ -7,7 +7,7 @@
 const FROM = { email: "website@hatrixdigitallabs.com", name: "Hatrix website" };
 const MAX_BYTES = 20_000;
 const EMAIL_RE = /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\]+$/;
-const PRODUCTS = ["Clinic Desk", "Rent Car Desk", "Easy POS", "Explore Sri Lanka", "NextPOS", "Custom software"];
+const PRODUCTS = ["Clinic Desk", "Rent Car Desk", "EasyPOS", "Explore Sri Lanka", "NextPOS", "SaloonMate", "Custom software"];
 
 const reply = (status, body) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });

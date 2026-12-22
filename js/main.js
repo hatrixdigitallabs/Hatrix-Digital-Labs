@@ -1,251 +1,307 @@
 (() => {
   "use strict";
   const root = document.documentElement;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm) root.classList.add("motion");
 
-  /* ---------- Year ---------- */
-  const year = $("#year");
-  if (year) year.textContent = new Date().getFullYear();
+  $("#year").textContent = new Date().getFullYear();
 
-  /* ---------- Split headings into words ---------- */
-  $$(".split").forEach((el) => {
-    let i = 0;
-    const wrap = (node) => {
-      const frag = document.createDocumentFragment();
-      node.childNodes.forEach((child) => {
-        if (child.nodeType === 3) {
-          child.textContent.split(/(\s+)/).forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
-            const s = document.createElement("span");
-            s.className = "w"; s.style.setProperty("--wi", i++); s.textContent = part;
-            frag.appendChild(s);
-          });
-        } else if (child.nodeName === "BR") {
-          frag.appendChild(child.cloneNode());
-        } else {
-          // keep inline elements (e.g. <em>) but split their words too
-          const clone = child.cloneNode(false);
-          clone.appendChild(wrap(child));
-          clone.querySelectorAll(".w").length || clone.classList.add("w");
-          frag.appendChild(clone);
-        }
-      });
-      return frag;
-    };
-    const frag = wrap(el);
-    el.textContent = "";
-    el.appendChild(frag);
+  /* ---------- Shared: is this element on screen? ---------- */
+  const watch = (el, onChange) => new IntersectionObserver(([en]) => onChange(en.isIntersecting)).observe(el);
+  let paused = false;
+
+  /* ---------- Hero title: words rise one after another ---------- */
+  if (!calm) {
+    const title = $("#heroTitle");
+    const words = title.textContent.trim().split(/\s+/);
+    title.textContent = "";
+    words.forEach((word, i) => {
+      const outer = document.createElement("span"), inner = document.createElement("span");
+      outer.className = "w";
+      inner.textContent = word;
+      inner.style.setProperty("--i", i);
+      outer.append(inner);
+      title.append(outer, " ");
+    });
+  }
+
+  /* ---------- Hero deck: the finder brings its product to the front ---------- */
+  const hero = $("#hero");
+  const deck = $("#deck");
+  const cards = $$("img", deck);
+  const picks = $$("#finder a").slice(0, cards.length);
+  let front = 0;
+  const bringForward = (next) => {
+    picks.forEach((a, i) => a.classList.toggle("is-active", i === next));
+    if (next === front) return;
+    front = next;
+    cards.forEach((card, i) => {
+      const was = +card.style.getPropertyValue("--d");
+      const now = (i - next + cards.length) % cards.length;
+      if (now <= was || calm) { card.style.setProperty("--d", now); return; }
+      // Cards sent to the back swing off the front first, then fade in behind the others.
+      card.classList.add("is-leaving");
+      clearTimeout(card.timer);
+      card.timer = setTimeout(() => {
+        card.classList.add("is-reset");
+        card.classList.remove("is-leaving");
+        card.style.setProperty("--d", (i - front + cards.length) % cards.length);
+        card.offsetWidth; // apply the jump before turning transitions back on
+        card.classList.remove("is-reset");
+      }, 480);
+    });
+  };
+  bringForward(0);
+  picks.forEach((a, i) => {
+    a.addEventListener("pointerenter", () => bringForward(i));
+    a.addEventListener("focus", () => bringForward(i));
+    // The progress line above each item is the timer.
+    a.addEventListener("animationend", (e) => { if (e.animationName === "fill") bringForward((i + 1) % picks.length); });
   });
 
-  /* ---------- Nav + progress ---------- */
-  const nav = $("#nav");
-  const bar = $("#scrollProgress");
-  let ticking = false;
-  const onScroll = () => {
-    nav.classList.toggle("is-scrolled", window.scrollY > 24);
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-    updateStack();
-    ticking = false;
+  /* ---------- Hero background: hill-country ridges ---------- */
+  const canvas = $("#hills");
+  const ctx = canvas.getContext("2d");
+  const RIDGES = 15;
+  let W = 0, H = 0, clock = 0, last = 0, running = false, heroOn = true;
+  let mx = .7, my = .5, tx = .7, ty = .5;
+  const sizeHills = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    W = hero.clientWidth; H = hero.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
-  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  window.addEventListener("resize", () => requestAnimationFrame(onScroll));
-
-  const toggle = $("#navToggle");
-  const links = $("#navLinks");
-  const setMenu = (open) => {
-    links.classList.toggle("is-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  };
-  toggle.addEventListener("click", () => setMenu(!links.classList.contains("is-open")));
-  links.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
-
-  /* ---------- Reveal ---------- */
-  const revealTargets = $$(".reveal, .stack-card");
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-    revealTargets.forEach((el) => {
-      if (el.classList.contains("reveal") && el.parentElement) {
-        const sibs = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
-        el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 80 + "ms";
+  const drawHills = () => {
+    ctx.clearRect(0, 0, W, H);
+    const step = Math.max(12, W / 110);
+    for (let r = 0; r < RIDGES; r++) {
+      const depth = r / (RIDGES - 1); // 0 far, 1 near
+      const base = H * (.3 + depth * .74);
+      const amp = 22 + depth * 58;
+      const t = clock * (.05 + depth * .11);
+      ctx.beginPath();
+      ctx.moveTo(-step, H + 4);
+      for (let x = -step; x <= W + step; x += step) {
+        const u = x / 1000;
+        const near = Math.exp(-(((x / W - mx) * 3.2) ** 2)) * Math.exp(-(((base / H - my) * 3) ** 2));
+        const y = base - near * 46
+          + Math.sin(u * 3.1 + r * 1.7 + t) * amp * .6
+          + Math.sin(u * 7.3 - r * .9 + t * 1.4) * amp * .28
+          + Math.sin(u * 1.3 + r * .5 - t * .6) * amp * .5;
+        ctx.lineTo(x, y);
       }
+      ctx.lineTo(W + step, H + 4);
+      ctx.closePath();
+      ctx.fillStyle = `rgb(${6 + depth * 5} ${32 + depth * 24} ${41 + depth * 27})`;
+      ctx.fill();
+      ctx.strokeStyle = `rgb(140 232 214 / ${(.1 + depth * .2).toFixed(3)})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  };
+  const frame = (now) => {
+    if (paused || !heroOn || document.hidden) { running = false; return; }
+    clock += Math.min(now - last, 50) / 1000 * 3;
+    last = now;
+    mx += (tx - mx) * .05; my += (ty - my) * .05;
+    drawHills();
+    requestAnimationFrame(frame);
+  };
+  const runHills = () => {
+    if (running || calm) return;
+    running = true; last = performance.now();
+    requestAnimationFrame(frame);
+  };
+  new ResizeObserver(() => { sizeHills(); drawHills(); }).observe(hero);
+  watch(hero, (on) => { heroOn = on; hero.classList.toggle("is-off", !on); if (on) runHills(); });
+  document.addEventListener("visibilitychange", runHills);
+  if (!calm && matchMedia("(hover: hover)").matches) {
+    hero.addEventListener("pointermove", (e) => {
+      const b = hero.getBoundingClientRect();
+      tx = (e.clientX - b.left) / b.width; ty = (e.clientY - b.top) / b.height;
+      if (paused) return;
+      deck.style.setProperty("--tx", (tx * 2 - 1).toFixed(3));
+      deck.style.setProperty("--ty", (ty * 2 - 1).toFixed(3));
+    });
+  }
+
+  /* ---------- One button stops everything that moves by itself ---------- */
+  const pauseBtn = $("#pauseBtn");
+  pauseBtn.hidden = calm;
+  pauseBtn.addEventListener("click", () => {
+    paused = !paused;
+    root.classList.toggle("paused", paused);
+    pauseBtn.textContent = paused ? "Play motion" : "Pause motion";
+    runHills();
+  });
+
+  /* ---------- Products: opening one panel closes the others ---------- */
+  const products = $$(".product");
+  const openPanel = (panel) => products.forEach((p) => {
+    p.classList.toggle("is-open", p === panel);
+    $(".product__tab", p).setAttribute("aria-expanded", String(p === panel));
+  });
+  products.forEach((p) => $(".product__tab", p).addEventListener("click", () => {
+    openPanel(p);
+    $("h3", p).focus({ preventScroll: true }); // the tab is hidden now, so keep keyboard users in place
+  }));
+  // Links such as #nextpos open their panel, from this page or from outside.
+  const openFromHash = (hash) => {
+    const panel = products.find((p) => "#" + p.id === hash);
+    if (panel) openPanel(panel);
+  };
+  openPanel(products[0]);
+  openFromHash(location.hash);
+  root.classList.add("has-panels");
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link) openFromHash(link.hash);
+  });
+  addEventListener("hashchange", () => openFromHash(location.hash));
+
+  /* ---------- Everything tied to scroll position, once per frame ---------- */
+  const header = $("#top");
+  const nav = $("#nav");
+  const steps = $("#steps");
+  const stepItems = $$("li", steps);
+  let lastY = scrollY, queued = false;
+  const onScroll = () => {
+    queued = false;
+    const y = scrollY, vh = innerHeight;
+    const s = steps.getBoundingClientRect();
+
+    header.classList.toggle("is-solid", y > hero.offsetHeight - 80 || nav.classList.contains("is-open"));
+    if (Math.abs(y - lastY) > 6) {
+      header.classList.toggle("is-away", y > lastY && y > 200 && !nav.classList.contains("is-open"));
+      lastY = y;
+    }
+    const p = calm ? 1 : clamp((vh * .85 - s.top) / (vh * .4));
+    steps.style.setProperty("--p", p.toFixed(4));
+    stepItems.forEach((li, i) => li.classList.toggle("is-on", p > i / stepItems.length + .02));
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  onScroll();
+
+  /* ---------- Reveal on scroll ---------- */
+  if (!calm) {
+    const targets = $$(".head, .product,.offline__head > *, .net > *, .split > div:first-child, .services > div, .steps li, .free li, .faq details, .form");
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      en.target.classList.add("is-in");
+      // Hand the element back to its own hover transitions.
+      setTimeout(() => en.target.classList.remove("rv", "is-in"), 1600);
+    }), { rootMargin: "0px 0px -8% 0px" });
+    targets.forEach((el) => {
+      const i = [...el.parentElement.children].indexOf(el);
+      el.classList.add("rv");
+      el.style.setProperty("--dl", Math.min(i, 6) * .07 + "s");
       io.observe(el);
     });
-  } else {
-    revealTargets.forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* ---------- Sticky stack: scale cards as the next one covers them ---------- */
-  const cards = $$(".stack-card");
-  const stackEl = $("#stack");
-  let stackNear = false;
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([en]) => { stackNear = en.isIntersecting; }, { rootMargin: "200px 0px" }).observe(stackEl);
-  }
-  function updateStack() {
-    if (reduceMotion || innerWidth <= 900) {
-      cards.forEach((c) => { c.style.removeProperty("--scale"); c.style.removeProperty("--dim"); });
-      return;
-    }
-    if (!stackNear) return;
-    // Read every position first, then write, so the browser lays out only once per frame.
-    const rects = cards.map((c) => c.getBoundingClientRect());
-    cards.forEach((card, i) => {
-      const n = rects[i + 1];
-      if (!n) return;
-      const r = rects[i];
-      const p = Math.min(Math.max((r.bottom - n.top) / r.height, 0), 1);
-      card.style.setProperty("--scale", (1 - p * 0.07).toFixed(4));
-      card.style.setProperty("--dim", (p * 0.14).toFixed(3));
-    });
-  }
-
-  /* ---------- Product showcase ---------- */
-  const tabs = $$(".showcase__tabs [data-tab]");
-  const screens = $$(".screen");
-  const words = $$(".rotator__word");
-  const urlEl = $("#winUrl b");
-  const indicator = $("#tabIndicator");
-  const progress = $("#progress");
-  const toastA = $("#toastA"), toastB = $("#toastB");
-  const tints = $$(".mesh__tint");
-
-  const DATA = {
-    clinic: { url: "app.clinicdesk.lk", a: ["Appointment booked", "Dr. Silva · 11:30 AM"], b: ["SMS reminder sent", "to 38 patients"] },
-    car:    { url: "app.rentcardesk.lk", a: ["New booking", "Honda Vezel · 3 days"], b: ["Vehicle returned", "CAB-4521 · no damage"] },
-    pos:    { url: "app.easypos.lk", a: ["Payment received", "LKR 3,390 · Card"], b: ["Low stock alert", "Fresh Lime · 6 left"] },
-    travel: { url: "explore-srilanka.lk", a: ["Trip saved", "Ella → Nuwara Eliya"], b: ["Hotel confirmed", "Nuwara Eliya · 2 nights"] },
-    next:   { url: "NextPOS · Silva Super Mart", a: ["Sale saved offline", "LKR 3,557 · Counter 1"], b: ["Synced to cloud", "3 queued sales uploaded"] },
-    tech:   { url: "techtools.hatrixdigitallabs.com", a: ["Subnet calculated", "4,094 usable hosts"], b: ["Processed locally", "Nothing uploaded"] },
-    uni:    { url: "unitools.hatrixdigitallabs.com", a: ["GPA updated", "3.66 · 8 credits"], b: ["PDFs merged", "Files stay on your device"] },
+  /* ---------- Offline demo ---------- */
+  const net = $("#net"), wire = $("#wire"), sales = $("#sales"), netSwitch = $("#netSwitch");
+  const GOODS = [["Milk powder", "1,250"], ["Rice 5 kg", "1,480"], ["Laundry soap", "99"], ["Ginger beer 1 L", "380"], ["Ceylon tea 200 g", "640"], ["Coconut oil", "890"], ["Notebook", "220"]];
+  let online = true, total = 24, waiting = 0, cloud = 24, item = 3, netOn = false;
+  const paint = () => { $("#nTotal").textContent = total; $("#nWait").textContent = waiting; $("#nCloud").textContent = cloud; };
+  const send = () => {
+    const arrive = () => { cloud++; paint(); };
+    if (calm) { arrive(); return; }
+    const dot = document.createElement("i");
+    wire.append(dot);
+    setTimeout(() => { dot.remove(); arrive(); }, 750);
   };
-  const DURATION = 5200;
-  let current = 0, startedAt = performance.now(), paused = false, elapsed = 0;
-
-  function moveIndicator() {
-    const t = tabs[current];
-    indicator.style.left = t.offsetLeft + "px";
-    indicator.style.width = t.offsetWidth + "px";
-    // Keep the active tab in view when the tab bar is too narrow to show them all.
-    const bar = t.parentElement;
-    bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
-  }
-
-  function setToast(el, [title, sub]) {
-    el.classList.add("is-swapping");
-    setTimeout(() => {
-      $("strong", el).textContent = title;
-      $("small", el).textContent = sub;
-      el.classList.remove("is-swapping");
-    }, 320);
-  }
-
-  function show(i, first = false) {
-    const prev = current;
-    current = (i + tabs.length) % tabs.length;
-    const key = tabs[current].dataset.tab;
-    const d = DATA[key];
-
-    tabs.forEach((t, n) => t.setAttribute("aria-selected", String(n === current)));
-    screens.forEach((s) => s.classList.toggle("is-active", s.dataset.screen === key));
-    urlEl.textContent = d.url;
-    root.style.setProperty("--accent", `var(--${key})`);
-    tints.forEach((t) => t.classList.toggle("is-on", t.dataset.tint === key));
-    moveIndicator();
-
-    if (!first && prev !== current) {
-      const old = words[prev];
-      old.classList.remove("is-active");
-      old.classList.add("is-leaving");
-      setTimeout(() => old.classList.remove("is-leaving"), 700);
-      setToast(toastA, d.a);
-      setTimeout(() => setToast(toastB, d.b), 180);
-    }
-    words.forEach((w, n) => { if (n === current) w.classList.add("is-active"); });
-    startedAt = performance.now();
-    elapsed = 0;
-  }
-
-  // The auto-advance loop only runs while the hero is on screen and the tab is visible.
-  let heroVisible = true, looping = false;
-  function loop(now) {
-    if (!heroVisible || document.hidden) { looping = false; return; }
-    if (paused) {
-      startedAt = now - elapsed;
-    } else {
-      elapsed = now - startedAt;
-      const p = Math.min(elapsed / DURATION, 1);
-      progress.style.transform = `scaleX(${p.toFixed(4)})`;
-      if (p >= 1) show(current + 1);
-    }
-    requestAnimationFrame(loop);
-  }
-  function startLoop() {
-    if (looping || reduceMotion) return;
-    looping = true;
-    startedAt = performance.now() - elapsed;
-    requestAnimationFrame(loop);
-  }
-
-  tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
-  $(".showcase__tabs").addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    show(current + (e.key === "ArrowRight" ? 1 : -1));
-    tabs[current].focus();
+  const sell = () => {
+    const [name, price] = GOODS[item++ % GOODS.length];
+    const li = document.createElement("li"), n = document.createElement("span"), b = document.createElement("b");
+    n.textContent = name; b.textContent = "Rs " + price;
+    li.className = "is-new";
+    li.append(n, b);
+    sales.prepend(li);
+    while (sales.children.length > 4) sales.lastElementChild.remove();
+    total++;
+    if (online && !waiting) send(); else waiting++;
+    paint();
+  };
+  const drain = () => {
+    if (!online || !waiting) return;
+    waiting--; send(); paint();
+    setTimeout(drain, 220);
+  };
+  netSwitch.addEventListener("click", () => {
+    online = !online;
+    netSwitch.setAttribute("aria-checked", String(online));
+    $("#netState").textContent = online ? "on" : "off";
+    net.classList.toggle("is-offline", !online);
+    if (calm && !online) { sell(); sell(); }
+    setTimeout(drain, 450);
   });
-  window.addEventListener("resize", moveIndicator);
-  document.fonts && document.fonts.ready.then(moveIndicator);
+  watch(net, (on) => { netOn = on; });
+  if (!calm) setInterval(() => { if (netOn && !paused && !document.hidden) sell(); }, 1900);
 
-  const showcase = $("#showcase");
-  show(0, true);
-  if (!reduceMotion) {
-    showcase.addEventListener("pointerenter", () => { paused = true; });
-    showcase.addEventListener("pointerleave", () => { paused = false; });
-    showcase.addEventListener("focusin", () => { paused = true; });
-    showcase.addEventListener("focusout", () => { paused = false; });
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) startLoop(); });
-    startLoop();
-  } else {
-    progress.parentElement.hidden = true;
-  }
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = $("#menuBtn");
+  const setMenu = (open) => {
+    nav.classList.toggle("is-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "Close" : "Menu";
+    queue();
+  };
+  menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !nav.classList.contains("is-open")) return;
+    setMenu(false);
+    menuBtn.focus();
+  });
 
-  /* ---------- "Request a demo" pre-selects product ---------- */
-  $$("[data-product]").forEach((a) => {
-    a.addEventListener("click", () => {
-      const radio = $(`.pick input[value="${a.dataset.product}"]`);
-      if (radio) radio.checked = true;
-    });
+  /* ---------- Demo buttons pre-select their product in the form ---------- */
+  const form = $("#demoForm");
+  document.querySelectorAll("[data-product]").forEach((a) => {
+    a.addEventListener("click", () => { form.elements.product.value = a.dataset.product; });
   });
 
   /* ---------- Demo form (sent to worker/index.js) ---------- */
-  const form = $("#demoForm");
   const status = $("#formStatus");
-  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const submitBtn = $("button[type=submit]", form);
+  const checks = {
+    name: (v) => v.length > 1,
+    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+  };
+  const showError = (input, invalid) => {
+    if (invalid) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+    $(`#${input.id}Err`).hidden = !invalid;
+  };
+  const setStatus = (text, isError = false) => {
+    status.classList.toggle("is-error", isError);
+    status.textContent = text;
+  };
+
+  form.addEventListener("input", (e) => { if (checks[e.target.name]) showError(e.target, false); });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (submitBtn.disabled) return;
-    const name = form.elements.name, email = form.elements.email;
-    const nameOk = name.value.trim().length > 1;
-    const emailOk = emailRe.test(email.value.trim());
-    name.closest(".field").classList.toggle("is-invalid", !nameOk);
-    email.closest(".field").classList.toggle("is-invalid", !emailOk);
-    status.classList.toggle("is-error", !(nameOk && emailOk));
-    if (!(nameOk && emailOk)) { status.textContent = "Please add your name and a valid email."; return; }
-    const product = form.elements.product.value;
+
+    const invalid = Object.keys(checks)
+      .map((key) => form.elements[key])
+      .filter((input) => {
+        const bad = !checks[input.name](input.value.trim());
+        showError(input, bad);
+        return bad;
+      });
+    setStatus("");
+    if (invalid.length) { invalid[0].focus(); return; }
+
     submitBtn.disabled = true;
-    status.textContent = "Sending…";
+    setStatus("Sending…");
     let code = 0;
     try {
       const res = await fetch("/api/enquiry", {
@@ -256,111 +312,18 @@
       code = res.status;
     } catch { /* offline or blocked: handled below */ }
     submitBtn.disabled = false;
+
     if (code === 200) {
-      status.textContent = `Thanks! We'll contact you soon about ${product}.`;
       form.reset();
+      setStatus("Thanks, we've got your request. We'll email you to arrange a time.");
       return;
     }
     // Keep what they typed so they can try again.
-    status.classList.add("is-error");
-    status.textContent =
+    setStatus(
       code === 429 ? "Too many requests. Please wait a minute and try again."
       : code === 400 ? "Please check your name and email, then try again."
-      : "Sorry, your request wasn't sent. Please try again in a few minutes.";
-  });
-  form.addEventListener("input", (e) => { const f = e.target.closest(".field"); if (f) f.classList.remove("is-invalid"); });
-
-  /* ---------- Pause looping animations in sections that are off screen ---------- */
-  const hero = $("#hero");
-  if ("IntersectionObserver" in window) {
-    const pauser = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        en.target.classList.toggle("is-paused", !en.isIntersecting);
-        if (en.target === hero) {
-          heroVisible = en.isIntersecting;
-          if (heroVisible) startLoop();
-        }
-      });
-    });
-    [hero, $(".marquee"), $("#products"), $("#why"), $("#custom"), $("#demo")].forEach((el) => el && pauser.observe(el));
-
-    /* ---------- Highlight the nav link for the section in view ---------- */
-    const navLinks = $$('.nav__links a[href^="#"]:not(.btn)');
-    const sections = navLinks.map((a) => $(a.getAttribute("href"))).filter(Boolean);
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.forEach((s) => spy.observe(s));
-    new IntersectionObserver(([en]) => {
-      if (en.isIntersecting) navLinks.forEach((a) => a.classList.remove("is-active"));
-    }, { rootMargin: "-45% 0px -50% 0px" }).observe(hero);
-
-    /* ---------- Count-up numbers ---------- */
-    const counters = $$("[data-count]");
-    const counterIO = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        counterIO.unobserve(en.target);
-        if (reduceMotion) return;
-        const el = en.target, end = +el.dataset.count, t0 = performance.now(), dur = 1400;
-        const tick = (now) => {
-          const p = Math.min((now - t0) / dur, 1);
-          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        el.textContent = "0";
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.6 });
-    counters.forEach((c) => counterIO.observe(c));
-  }
-
-  onScroll();
-
-  if (!finePointer || reduceMotion) return;
-
-  /* ---------- 3D tilt + cursor glow in the hero (one update per frame) ---------- */
-  const stage = $("#stage");
-  const win = $(".window", stage);
-  const glow = $("#cursorGlow");
-  let px = 0, py = 0, pending = false;
-  const applyPointer = () => {
-    pending = false;
-    const h = hero.getBoundingClientRect();
-    const r = stage.getBoundingClientRect();
-    glow.style.setProperty("--gx", (px - h.left).toFixed(0) + "px");
-    glow.style.setProperty("--gy", (py - h.top).toFixed(0) + "px");
-    const x = (px - (r.left + r.width / 2)) / r.width;
-    const y = (py - (r.top + r.height / 2)) / r.height;
-    win.style.setProperty("--ry", (x * 8).toFixed(2) + "deg");
-    win.style.setProperty("--rx", (-y * 6).toFixed(2) + "deg");
-  };
-  hero.addEventListener("pointermove", (e) => {
-    px = e.clientX; py = e.clientY;
-    if (!pending) { pending = true; requestAnimationFrame(applyPointer); }
-  });
-  hero.addEventListener("pointerleave", () => { win.style.setProperty("--ry", "0deg"); win.style.setProperty("--rx", "0deg"); });
-
-  /* ---------- Spotlight tiles ---------- */
-  $$(".tile.spot, .custom__list .spot").forEach((el) => {
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", e.clientX - r.left + "px");
-      el.style.setProperty("--my", e.clientY - r.top + "px");
-    });
-  });
-
-  /* ---------- Magnetic buttons ---------- */
-  $$(".magnetic").forEach((btn) => {
-    btn.addEventListener("pointermove", (e) => {
-      const r = btn.getBoundingClientRect();
-      const x = e.clientX - (r.left + r.width / 2);
-      const y = e.clientY - (r.top + r.height / 2);
-      btn.style.transform = `translate(${x * 0.2}px, ${y * 0.3}px)`;
-    });
-    btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+      : "Your request wasn't sent. Please try again in a few minutes, or email us.",
+      true,
+    );
   });
 })();
