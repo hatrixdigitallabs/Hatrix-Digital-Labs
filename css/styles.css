@@ -817,6 +817,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .field input::placeholder, .field textarea::placeholder { color: var(--ink-3); font-weight: 400; }
 .field input:focus, .field textarea:focus { outline: none; background: #fff; border-color: var(--pos); box-shadow: 0 0 0 4px var(--pos-soft); }
 .field.is-invalid input { border-color: #e5484d; box-shadow: 0 0 0 4px #fde8e8; }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form button[disabled] { opacity: .6; cursor: wait; }
 .form__status { min-height: 1.3em; text-align: center; font-size: 14px; font-weight: 600; color: var(--travel); }
 .form__status.is-error { color: #e5484d; }
 @media (max-width: 900px) { .demo { grid-template-columns: 1fr; padding: 40px 28px; gap: 40px; } }

@@ -228,12 +228,14 @@
     });
   });
 
-  /* ---------- Demo form (front-end only) ---------- */
+  /* ---------- Demo form (sent to worker/index.js) ---------- */
   const form = $("#demoForm");
   const status = $("#formStatus");
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  form.addEventListener("submit", (e) => {
+  const submitBtn = $("button[type=submit]", form);
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (submitBtn.disabled) return;
     const name = form.elements.name, email = form.elements.email;
     const nameOk = name.value.trim().length > 1;
     const emailOk = emailRe.test(email.value.trim());
@@ -242,9 +244,29 @@
     status.classList.toggle("is-error", !(nameOk && emailOk));
     if (!(nameOk && emailOk)) { status.textContent = "Please add your name and a valid email."; return; }
     const product = form.elements.product.value;
-    // TODO: connect to a backend / form service.
-    status.textContent = `Thanks! We'll contact you soon about ${product}.`;
-    form.reset();
+    submitBtn.disabled = true;
+    status.textContent = "Sending…";
+    let code = 0;
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      code = res.status;
+    } catch { /* offline or blocked: handled below */ }
+    submitBtn.disabled = false;
+    if (code === 200) {
+      status.textContent = `Thanks! We'll contact you soon about ${product}.`;
+      form.reset();
+      return;
+    }
+    // Keep what they typed so they can try again.
+    status.classList.add("is-error");
+    status.textContent =
+      code === 429 ? "Too many requests. Please wait a minute and try again."
+      : code === 400 ? "Please check your name and email, then try again."
+      : "Sorry, your request wasn't sent. Please try again in a few minutes.";
   });
   form.addEventListener("input", (e) => { const f = e.target.closest(".field"); if (f) f.classList.remove("is-invalid"); });
 
