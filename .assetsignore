@@ -1,6 +1,7 @@
 # Publish only the site itself; everything else stays private.
 /*
 !/index.html
+!/ads.txt
 !/assets
 !/css
 !/js
